@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+.env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Data files
+data/input/
+data/output/
+
+# IDE/project files
+*.idea/
+*.vscode/
+
+# Large files
+*.csv
+*.pkl
+*.h5
