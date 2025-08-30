@@ -1,18 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Upload A-Scan File</title>
+    <meta charset="UTF-8">
+    <title>Upload A-Scan CSV File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+        input[type="file"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
 </head>
 <body>
-    <h2>Upload A-Scan CSV File</h2>
-    <form action="/process-scan" method="post" enctype="multipart/form-data">
-        <label>Select CSV file:</label><br>
-        <input type="file" name="file" accept=".csv" required><br><br>
-
-        <label>Threshold:</label><br>
-        <input type="number" step="0.1" name="threshold" value="2.0"><br><br>
-
-        <button type="submit">Upload & Process</button>
-    </form>
+    <div class="container">
+        <h2>Upload A-Scan CSV File</h2>
+        <form action="/process-scan" method="post" enctype="multipart/form-data">
+            <label for="file">Select CSV file:</label>
+            <input type="file" id="file" name="file" required>
+            
+            <label for="threshold">Threshold:</label>
+            <input type="number" id="threshold" name="threshold" step="0.1" value="0.5" required>
+            
+            <button type="submit">Upload & Process</button>
+        </form>
+    </div>
 </body>
 </html>
